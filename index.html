@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Đổi định dạng hình ảnh, tài liệu, âm thanh và bảng dữ liệu ngay trong trình duyệt. Hỗ trợ nhiều file cùng lúc.">
+<title>ĐổiFile — Chuyển đổi file trực tuyến</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="fonts/font.css">
+<link rel="stylesheet" href="styles.css">
+<script>try{document.documentElement.classList.toggle('dark',localStorage.theme==='dark')}catch{}</script>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <a href="./" class="brand" aria-label="ĐổiFile trang chủ"><img width="38" height="38" src="mark.svg" alt="">Đổi<span>File</span></a>
+  <nav>
+   <button class="active" data-act="home">Chuyển đổi</button>
+   <button data-act="formats">Định dạng <i data-icon="down"></i></button>
+   <button data-act="guide">Hướng dẫn</button>
+  </nav>
+  <div class="actions">
+   <button data-act="history" class="history" aria-label="Lịch sử chuyển đổi"><i data-icon="history"></i><span>Lịch sử</span></button>
+   <b></b>
+   <button id="theme" aria-label="Chế độ tối" title="Chế độ tối"></button>
+   <button class="mobile" data-act="menu" aria-label="Menu"><i data-icon="menu"></i></button>
+  </div>
+ </div>
+</header>
+<main>
+ <section class="intro">
+  <h1>Chuyển đổi file trực tuyến<span>.</span></h1>
+  <p>Đổi định dạng hình ảnh, tài liệu, âm thanh và nhiều hơn nữa.</p>
+ </section>
+ <input hidden type="file" id="pick" multiple>
+ <input hidden type="file" id="folder" multiple webkitdirectory>
+ <section id="drop" aria-label="Khu vực chuyển đổi">
+  <div id="start">
+   <img class="art" src="folder.svg" alt="" draggable="false">
+   <div class="choose">
+    <button class="primary" data-act="choose"><i data-icon="plus"></i>Chọn file</button>
+    <button class="primary" id="options" aria-expanded="false" aria-label="Thêm cách chọn file" aria-controls="sources"><i data-icon="down"></i></button>
+    <div id="sources" hidden>
+     <button data-act="choose"><i data-icon="monitor"></i>Từ thiết bị</button>
+     <button data-act="folder"><i data-icon="folder"></i>Chọn thư mục</button>
+     <button data-act="paste"><i data-icon="clip"></i>Dán hình ảnh</button>
+    </div>
+   </div>
+   <div class="dragtext">hoặc kéo và thả file vào đây</div>
+   <div class="meta"><span>Tối đa 100 MB mỗi file</span><b></b><span><i data-icon="shield"></i>Xử lý trên thiết bị</span></div>
+  </div>
+  <div id="queue" hidden></div>
+ </section>
+ <div id="msg" role="alert" hidden></div>
+ <section class="popular">
+  <div class="section-head">
+   <h2>Chuyển đổi phổ biến</h2>
+   <button data-act="formats" class="view"><i data-icon="grid"></i>Xem tất cả</button>
+  </div>
+  <div class="grid" id="pairs"></div>
+ </section>
+</main>
+<footer><div>© 2026 ĐổiFile</div><button data-act="privacy">Quyền riêng tư</button><button data-act="guide">Hướng dẫn</button></footer>
+<dialog aria-labelledby="modal-title"><div class="dialog-top"><h2 id="modal-title"></h2><button class="iconbtn" aria-label="Đóng" data-act="close"><i data-icon="x"></i></button></div><div id="modal-body"></div></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
